@@ -23,6 +23,8 @@ def load_line() -> str:
         raise SystemExit("line carries padding or a trailing newline")
     if "\n" in text or "\r" in text:
         raise SystemExit("line must stay on a single line")
+    if any(ord(ch) < 32 or ord(ch) == 127 for ch in text):
+        raise SystemExit("line carries a control character")
     if not 1 <= len(text) <= MAX_CHARS:
         raise SystemExit(f"line length {len(text)} breaks the 1-200 gate")
     if not text.strip():
